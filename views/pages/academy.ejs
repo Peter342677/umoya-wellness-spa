@@ -91,7 +91,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       <% if (book.notice) { %><p class="book-notice" role="status"><%= book.notice %></p><% } %>
       <% if (book.ready) { %>
         <form action="/academy/book/checkout" method="post">
-          <button class="btn light" type="submit">Buy the book</button>
+          <button class="btn light" type="submit">Buy now</button>
         </form>
         <p class="fine">Secure card payment through Stripe. The PDF and your online reading link are emailed to the address you enter at checkout.</p>
       <% } else { %>
