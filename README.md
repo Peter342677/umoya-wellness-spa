@@ -107,6 +107,21 @@ and no events are created - nothing breaks, it just loses the live-availability
 feature. Business hours, appointment length (`lib/availability.js`), and the
 14-day booking window are all adjustable constants in that file.
 
+## Book sales ("From Scrubs to CEO", /academy)
+
+$9.99 one-time Stripe Checkout (`lib/book.js`, `routes/book.js`). After
+payment the buyer is emailed the PDF plus the online flipbook link, and the
+thank-you page offers a direct download. Delivery is triggered by both the
+thank-you page and the Stripe webhook, and sends once per payment (marker
+stored on the Stripe PaymentIntent).
+
+**This repository is public**, so never commit the PDF or the flipbook link in
+the clear. Both are sealed in `private/book/scrubs-to-ceo.bin` (AES-256-GCM)
+and opened with the `BOOK_DELIVERY_KEY` env var, which must be set on the host.
+Without that key, `STRIPE_SECRET_KEY` and `SMTP_*`, the page shows "Text us to
+order" instead of a Buy button, so nobody can pay for an undeliverable book.
+New edition or new link: `node scripts/pack-book.js "<pdf>" "<flipbook url>"`.
+
 ## SEO
 
 - **Canonical host/protocol** - `app.set('trust proxy', 1)` in `server.js` makes

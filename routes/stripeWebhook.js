@@ -14,6 +14,7 @@ const { sendNotification } = require('../lib/mailer');
 const { appendJsonEntry } = require('../lib/jsonStore');
 const { createAppointmentEvent } = require('../lib/googleCalendar');
 const { TIME_ZONE } = require('../lib/availability');
+const { isBookSession, deliverBook } = require('../lib/book');
 
 const BOOKINGS_FILE = path.join(__dirname, '..', 'data', 'submissions', 'bookings.json');
 const NOTIFY_ADDRESS = process.env.CONTACT_TO_EMAIL || 'umoyahelp@gmail.com';
@@ -40,6 +41,16 @@ router.post('/webhooks/stripe', async (req, res) => {
   } catch (err) {
     console.error('Stripe webhook signature verification failed:', err.message);
     return res.status(400).send(`Webhook Error: ${err.message}`);
+  }
+
+  // Book sales share this endpoint but are not appointments.
+  if (event.type === 'checkout.session.completed' && isBookSession(event.data.object)) {
+    const session = event.data.object;
+    if (session.payment_status !== 'paid') return res.json({ received: true });
+    const result = await deliverBook(stripe, session).catch((err) => ({ ok: false, reason: err.message }));
+    if (result.ok) return res.json({ received: true });
+    console.error('Book delivery failed:', session.id, result.reason);
+    return res.status(500).send('Book delivery failed; please retry.');
   }
 
   if (event.type === 'checkout.session.completed') {

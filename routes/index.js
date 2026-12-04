@@ -8,6 +8,7 @@ const news = require('../data/news');
 const transformation = require('../data/transformation');
 const site = require('../data/site');
 const { breadcrumbList } = require('../lib/breadcrumbs');
+const { BOOK, isReady: bookIsReady } = require('../lib/book');
 
 router.get('/', (req, res) => {
   res.render('pages/home', {
@@ -67,7 +68,15 @@ router.get('/transformation', (req, res) => {
 // Botox Injector Bootcamp ad landing page (Instagram/Facebook). It has its own
 // standalone design, so it renders without the site layout/nav.
 router.get('/academy', (req, res) => {
-  res.render('pages/academy', { layout: false });
+  const notices = {
+    canceled: 'Checkout was canceled and you were not charged.',
+    error: 'We could not start checkout. Please try again, or call or text us.',
+    unavailable: 'Online ordering is not available right now. Please call or text us.',
+  };
+  res.render('pages/academy', {
+    layout: false,
+    book: { ...BOOK, ready: bookIsReady(), notice: notices[req.query.book] || '' },
+  });
 });
 
 router.get('/learn-more', (req, res) => {
@@ -149,7 +158,7 @@ router.get('/concierge-healthcare', (req, res) => res.redirect(301, '/'));
 // Bump this when site content meaningfully changes - applied to every
 // sitemap entry as a single, honest "last updated" signal rather than
 // stamping the current request date (which would falsely claim daily changes).
-const SITE_LAST_UPDATED = '2026-11-25';
+const SITE_LAST_UPDATED = '2026-12-05';
 
 router.get('/sitemap.xml', (req, res) => {
   const base = `${req.protocol}://${req.get('host')}`;

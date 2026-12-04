@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Your Book Order | Umoya Wellness Spa</title>
+  <link rel="icon" href="/assets/logo/favicon.svg" type="image/svg+xml">
+  <!-- No analytics here on purpose: this page's address unlocks the purchase. -->
+  <style>
+    :root{--teal:#075d62;--deep:#073e42;--cream:#fcfaf5;--ink:#183438;--gold:#d8bb87}
+    *{box-sizing:border-box}
+    body{margin:0;min-height:100vh;display:grid;place-items:center;padding:32px 20px;font:16px/1.65 system-ui,-apple-system,Segoe UI,sans-serif;color:#fff;background:linear-gradient(125deg,#063c41,#08666b)}
+    main{width:100%;max-width:560px;background:var(--cream);color:var(--ink);border-radius:14px;padding:36px 30px;text-align:center}
+    h1{font:500 34px/1.15 Georgia,serif;margin:0 0 14px;color:var(--deep)}
+    img{width:150px;height:auto;border-radius:6px;box-shadow:0 18px 30px -18px rgba(7,62,66,.6);margin-bottom:22px}
+    .btn{display:block;margin:12px 0 0;padding:14px 20px;border-radius:5px;background:var(--teal);color:#fff;text-decoration:none;font-weight:650;border:1px solid var(--teal)}
+    .btn.alt{background:#fff;color:var(--deep)}
+    .email{font-weight:700;overflow-wrap:anywhere}
+    .warn{background:#fff4dc;border:1px solid #ead2a0;border-radius:8px;padding:12px 14px}
+    .fine{font-size:13px;color:#5c7071;margin-top:22px}
+    a{color:var(--teal)}
+  </style>
+</head>
+<body>
+  <main>
+    <img src="/assets/images/academy/scrubs-to-ceo-cover.jpg" alt="Cover of <%= book.title %>" width="150" height="225">
+    <% if (order) { %>
+      <h1>Thank you for your order</h1>
+      <% if (order.emailed) { %>
+        <p>We emailed <strong><%= book.title %></strong> to <span class="email"><%= order.email %></span>. If you do not see it within a few minutes, check your spam folder.</p>
+      <% } else { %>
+        <p class="warn">Your payment went through, but we could not send the email just yet. Please download your copy below and keep this page.</p>
+      <% } %>
+      <% if (order.downloadUrl) { %>
+        <a class="btn" href="<%= order.downloadUrl %>">Download the PDF</a>
+        <a class="btn alt" href="<%= order.flipbookUrl %>" target="_blank" rel="noopener noreferrer">Read it online</a>
+      <% } %>
+      <p class="fine">Need help? Call or text <a href="<%= site.contact.phoneHref %>"><%= site.contact.phone %></a> or email <a href="mailto:<%= site.contact.email %>"><%= site.contact.email %></a>.</p>
+    <% } else { %>
+      <h1>We could not find that order</h1>
+      <p>This link does not match a completed book purchase. If you were charged, contact us and we will send your copy.</p>
+      <a class="btn" href="/academy#book">Back to the book</a>
+      <p class="fine">Call or text <a href="<%= site.contact.phoneHref %>"><%= site.contact.phone %></a> or email <a href="mailto:<%= site.contact.email %>"><%= site.contact.email %></a>.</p>
+    <% } %>
+  </main>
+</body>
+</html>
