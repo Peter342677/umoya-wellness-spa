@@ -21,7 +21,6 @@ declare -A PORTRAIT=(
   [public/assets/images/services/t-shape-2.jpg]="photo-1761819922058-d15028ed9817"
   [public/assets/images/services/face-contouring.jpg]="photo-1643684391140-c5056cfd3436"
   [public/assets/images/services/thinnr-weight-loss.jpg]="photo-1522844990619-4951c40f7eda"
-  [public/assets/images/services/teeth-whitening.jpg]="photo-1654373535457-383a0a4d00f9"
   [public/assets/images/services/red-light-therapy.jpg]="photo-1754941622117-97957c5d669b"
   [public/assets/images/services/wellness-testing-labs.jpg]="photo-1606206591513-adbfbdd7a177"
   # NOTE: about/founder.jpg is Cheryl's REAL photo (client-supplied) - deliberately

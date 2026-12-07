@@ -69,27 +69,6 @@ const services = [
     ],
   },
   {
-    slug: 'teeth-whitening',
-    category: 'Aesthetics',
-    name: 'Teeth Whitening',
-    shortName: 'Teeth Whitening',
-    tagline: 'Pharmaceutical-strength whitening in a single 45-60 minute session.',
-    pitch:
-      'Our pharmaceutical-strength teeth whitening treatment delivers visibly brighter results in a single 45-60 minute session. A fast, comfortable way to finish off your visit with a brighter smile.',
-    heroImage: '/assets/images/services/teeth-whitening.jpg',
-    included: [
-      'Shade assessment and sensitivity check',
-      'Pharmaceutical-strength whitening gel application',
-      'Single-session treatment, 45-60 minutes',
-      'Aftercare guidance to extend your results',
-      'Comfortable, spa-setting experience',
-    ],
-    faq: [
-      { q: 'How much whiter will my teeth be?', a: 'Most clients see several shades of improvement in a single session, visible immediately after treatment.' },
-      { q: 'Is it safe for sensitive teeth?', a: 'We assess sensitivity before treatment and adjust the protocol accordingly. Let us know about any concerns at booking.' },
-    ],
-  },
-  {
     slug: 'red-light-therapy',
     category: 'Aesthetics',
     name: 'Red Light Therapy',

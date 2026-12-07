@@ -54,6 +54,9 @@ router.get('/glutathione-injections', (req, res) => res.redirect(301, '/services
 // services hub rather than 404ing.
 router.get('/peptides', (req, res) => res.redirect(301, '/services'));
 
+// Teeth Whitening was discontinued - same treatment.
+router.get('/teeth-whitening', (req, res) => res.redirect(301, '/services'));
+
 router.get('/:slug', (req, res, next) => {
   const service = services.find((s) => s.slug === req.params.slug);
   if (!service) return next();
