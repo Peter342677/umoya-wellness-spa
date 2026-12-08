@@ -43,7 +43,7 @@ router.get('/transformation', (req, res) => {
   res.render('pages/transformation', {
     pageTitle: `${transformation.name} | Umoya Wellness Spa`,
     pageDescription:
-      'A medically guided 6-week package combining Zinzino, THINNR, and 5 T-Shape 2 body contouring sessions for real, sustainable results.',
+      'A 6-week program with a 60 biomarker lab panel, Zinzino, a full body scan, 4 T-Shape 2 sessions, THINNR and weekly life coaching. $1,895.',
     transformation,
     breadcrumbs: crumbs,
     structuredData: [
@@ -53,7 +53,7 @@ router.get('/transformation', (req, res) => {
         serviceType: transformation.name,
         provider: { '@type': 'MedicalBusiness', name: site.brand.name },
         areaServed: 'South Salt Lake, UT',
-        description: 'A medically guided 6-week weight-loss and body contouring package.',
+        description: 'A 6-week weight-loss, wellness testing, body contouring and life coaching program.',
         offers: {
           '@type': 'Offer',
           price: transformation.price,
@@ -158,7 +158,7 @@ router.get('/concierge-healthcare', (req, res) => res.redirect(301, '/'));
 // Bump this when site content meaningfully changes - applied to every
 // sitemap entry as a single, honest "last updated" signal rather than
 // stamping the current request date (which would falsely claim daily changes).
-const SITE_LAST_UPDATED = '2026-12-08';
+const SITE_LAST_UPDATED = '2026-12-09';
 
 router.get('/sitemap.xml', (req, res) => {
   const base = `${req.protocol}://${req.get('host')}`;

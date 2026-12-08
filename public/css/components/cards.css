@@ -14,6 +14,7 @@
 }
 
 /* ---------- Generic reveal card grid ---------- */
+@media (min-width: 900px) { .card-grid.card-grid--three { grid-template-columns: repeat(3, 1fr); } }
 .card-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
